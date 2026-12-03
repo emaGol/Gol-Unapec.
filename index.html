@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OPERACIÓN LOGÍSTICA RD</title>
+<style>
+:root{--n:#071733;--a:#0b2a66;--e:#1e7bff;--o:#ff8a1f;--g:#22c55e;--r:#ef4444}
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;background:radial-gradient(circle at 80% -10%,#1e7bff55,transparent 45%),linear-gradient(160deg,var(--n),var(--a));background-attachment:fixed;color:#fff;min-height:100vh}
+.top{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top,0px)) 22px 12px;background:#071733dd;backdrop-filter:blur(8px);border-bottom:3px solid var(--o);font-weight:700;letter-spacing:2px;cursor:pointer}
+main{max-width:980px;margin:auto;padding:18px calc(18px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px))}
+h1{font-size:2.6rem;margin:.3em 0 .1em;letter-spacing:2px}
+.card{background:#ffffff14;border:1px solid #ffffff2b;border-radius:16px;padding:18px;margin:12px 0;backdrop-filter:blur(4px);animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.btn{background:var(--e);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:1rem;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 4px 0 #0a4bb5}
+.btn:hover{transform:translateY(-2px)}.or{background:var(--o);box-shadow:0 4px 0 #c2600a}.gh{background:#ffffff33;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.gc{cursor:pointer;text-align:center;transition:.2s}.gc:hover{border-color:var(--o);transform:translateY(-5px)}.gc i{font-size:3rem;font-style:normal}
+.bar{height:10px;background:#ffffff26;border-radius:9px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,var(--o),#ffc266);transition:width .4s}
+.hud{display:flex;gap:10px;flex-wrap:wrap;font-weight:700;justify-content:space-between}
+.hud span{background:#0004;padding:5px 12px;border-radius:20px;font-size:.9rem}
+.lv{display:flex;gap:6px;margin:10px 0}.lv i{flex:1;text-align:center;font-style:normal;font-size:.72rem;padding:6px 2px;border-radius:20px;background:#ffffff1c}.lv i.on{background:var(--o);color:var(--n);font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;background:#ffffff1a;border:2px solid #ffffff33;color:#fff;border-radius:12px;padding:12px;font-size:1rem;cursor:pointer;transition:.15s}
+.opt b{display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:var(--e);margin-right:10px}
+.opt:hover:not(:disabled){border-color:var(--o);transform:translateX(4px)}.opt.ok{background:#16a34a88;border-color:var(--g)}.opt.no{background:#dc262688;border-color:var(--r)}
+.fb{border-left:5px solid var(--o);padding:10px 14px;margin:10px 0;background:#0005;border-radius:8px}
+.big{font-size:1.5rem;text-align:center;font-weight:700}
+.sc{height:160px;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-around;padding:0 14px 16px;font-size:3.2rem;margin-bottom:14px}
+.sc.big{height:230px;font-size:4.4rem;margin:0 0 6px}
+.sc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:#0005}
+.p{filter:drop-shadow(0 5px 4px #0007);z-index:1}.p:first-child{animation:bob 3s ease-in-out infinite}
+.ru .p:nth-child(2){animation:drv 5s ease-in-out infinite alternate}
+.lc{position:absolute;top:9px;left:10px;font-size:.78rem;background:#000b;padding:4px 11px;border-radius:20px;z-index:2}
+@keyframes bob{50%{transform:translateY(-9px)}}@keyframes drv{to{transform:translateX(70px)}}
+.mar{background:linear-gradient(#ff9a4a,#6bb2ff 56%,#0b4fa8 57%,#073a80)}
+.of{background:linear-gradient(#2d4a82,#14264d)}.al{background:linear-gradient(#46566f,#1f2a3f)}
+.fr{background:linear-gradient(#cdeeff,#3b86c9);color:#000}
+.ru{background:linear-gradient(#8fd3ff,#eaf7ff 60%,#4b5563 61%)}
+.cr{background:linear-gradient(#4a0d0d,#c2410c)}.cr::before{content:"";position:absolute;inset:0;background:#f004;animation:pl 1s infinite}@keyframes pl{50%{opacity:0}}
+.fx{opacity:0;animation:fx .6s forwards}@keyframes fx{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}.jb{display:flex;align-items:center;gap:14px;font-size:1.15rem;margin:12px 0}.ar{color:var(--o);font-size:1.8rem;font-weight:700}
+</style></head><body><div class=top onclick="menu()">🚢 OPERACIÓN LOGÍSTICA RD</div><main id="m"></main>
+<script>
+const $=s=>document.querySelector(s),M=$('#m'),S={pts:{},done:{}},CITY=['Santo Domingo','Santiago','La Romana','San Cristóbal','Puerto Plata'],LV=['Recepción','Aduanas','Almacén','Transporte','Crisis'];
+let R,TI,QT;const sh=a=>[...a].sort(()=>Math.random()-.5),el=()=>Math.round((Date.now()-R.t0)/1000),pk=a=>a[Math.random()*a.length|0];
+const cat=p=>p>=90?'Gestor logístico experto':p>=75?'Coordinador de operaciones':p>=50?'Asistente logístico':'Aprendiz de logística';
+const Q=(t,o,e,x={})=>({t,o,e,...x}),L=(l,a,x={})=>a.map(i=>({...i,l,...x}));
+const scene=(s,x='')=>{const[th,lc,pr]=s.split('|');return `<div class="sc ${th} ${x}"><small class=lc>📍 ${lc}</small>${pr.split(' ').map(p=>`<span class=p>${p}</span>`).join('')}</div>`};
+const FIN='<div class=card style="border-color:var(--o)"><h2>🎓 ¡Felicidades!</h2><p>Has completado tu experiencia como gestor de operaciones y logística.</p><p>Ahora sabes que detrás de cada producto que llega a una tienda, cada mercancía que entra a un puerto y cada pedido que llega a su destino, existe todo un equipo de profesionales que planifica, organiza y coordina las operaciones.</p><p><b>¡El mundo necesita personas capaces de moverlo!</b></p></div>';
+const G1=[...L(1,[
+Q('🚢 Un buque de Cartagena, Colombia, llega con 120 contenedores.',['Verificar la información del buque y coordinar la recepción','Trasladar de inmediato todos los contenedores','Enviar todas las mercancías directo a los almacenes'],'Mover la carga sin verificar el manifiesto puede dejar pasar errores o faltantes. Primero se verifica y se coordina.',{sc:'mar|Puerto dominicano · llegada del buque|🚢 🏗️ 📦'}),
+Q('📋 Debes clasificar electrónicos, alimentos y medicamentos del manifiesto.',['Electrónicos: lugar seco y seguro · Alimentos perecederos: frío · Medicamentos: temperatura controlada','Todo junto en el patio para ahorrar espacio','Medicamentos al sol hasta que los retiren'],'Cada mercancía tiene requisitos de manejo. Clasificarla bien evita daños y pérdidas.',{s:1,sc:'al|Zona de clasificación de carga|📱 🥛 💊 📋'})]),
+...L(2,[
+Q('Una empresa declara 500 celulares, pero la documentación tiene una inconsistencia.',['Solicitar verificación y corregir la documentación','Continuar el procedimiento como si nada','Entregar la mercancía de todos modos'],'Seguir con datos inconsistentes puede causar sanciones y retrasos. Se verifica y se corrige antes.',{sc:'of|Oficina de control documental|📄 ⚠️ 📱'}),
+Q('Una mercancía requiere permisos especiales y falta un documento obligatorio.',['Gestionar el documento faltante y esperar la autorización','Despachar y entregar el documento después','Cambiar la descripción de la mercancía'],'Sin el documento obligatorio no hay despacho. El gestor da seguimiento y espera la autorización.',{sc:'of|Trámite de permisos especiales|📑 ❓ 🖋️'}),
+Q('Aduanas seleccionó un contenedor para inspección.',['Coordinar la inspección y dar seguimiento','Mover el contenedor sin avisar','Pedir que cancelen la inspección'],'La inspección es una decisión oficial. El gestor coordina y da seguimiento, pero no sustituye a Aduanas.',{s:1,sc:'of|Zona de inspección aduanera|📦 🔍 👮'}),
+Q('Una mercancía cumple todos los requisitos y ya tiene autorización de despacho.',['Continuar el procedimiento y coordinar la salida','Pedir otra inspección sin motivo','Esperar una semana más'],'Con requisitos cumplidos y despacho autorizado se avanza. Esperar sin razón genera costos.',{sc:'of|Despacho autorizado|✅ 📑 🚚'})]),
+{fact:1,l:2,sc:'of|¿Sabías que?|💡 🎓 🧑‍💼',h:'puede trabajar en puertos, aduanas y comercio internacional, como:',j:['🚢 Coordinador de operaciones portuarias','🛃 Analista de comercio exterior','📑 Gestor de importaciones y exportaciones']},
+...L(3,[
+Q('🥛 Hay dos lotes de yogur: uno vence en 5 días y otro en 20 días. ¿Cuál sale primero?',['El que vence en 5 días (FEFO)','El que vence en 20 días','El que llegó más tarde'],'FEFO: primero en vencer, primero en salir. Evita pérdidas por productos vencidos.',{s:1,sc:'fr|Cámara fría del almacén|🥛 🧊 ⏳'}),
+Q('El sistema dice 80 cajas, pero el conteo físico da 74.',['Investigar la diferencia y ajustar el inventario con soporte','Ignorarla: el sistema siempre tiene razón','Cambiar el conteo físico a 80'],'Inventario físico y digital deben coincidir. Se investiga la causa antes de ajustar.',{sc:'al|Conteo de inventario|📦 📋 🧮'}),
+Q('El almacén necesita ordenar mejor sus espacios.',['Ubicar por tipo y rotación: lo que más sale, cerca de la salida','Colocar todo al azar','Poner lo que más sale al fondo'],'Una buena organización reduce el tiempo de preparación de pedidos.',{sc:'al|Organización de espacios|🏭 📦 🏷️'})]),
+...L(4,[
+Q('🚚 Hay entregas en Santo Domingo y San Cristóbal (ciudades cercanas) y un camión disponible.',['Una ruta combinada con ambas entregas','Dos camiones separados','Esperar al día siguiente'],'Agrupar entregas cercanas ahorra tiempo y combustible.',{sc:'ru|Carretera Santo Domingo – San Cristóbal|🚚 🏙️ 📦'}),
+Q('Pedido urgente a Puerto Plata y pedido normal a La Romana. Solo hay un camión.',['Priorizar el urgente y avisar al cliente del otro','Ir primero al más cómodo','Cancelar el pedido normal'],'La prioridad define el orden. Se comunica el plan al otro cliente.',{sc:'ru|Ruta hacia Puerto Plata|🚚 ⚡ 🌴'}),
+Q('Hay retraso por tráfico en una entrega a La Romana.',['Avisar al cliente y reprogramar la ruta','No decir nada','Cancelar el pedido'],'Informar a tiempo mantiene la confianza del cliente.',{sc:'ru|Tráfico hacia La Romana|🚗 🚚 🚦'})]),
+{fact:1,l:4,sc:'al|¿Sabías que?|💡 🎓 🧑‍💼',h:'también puede liderar almacenes, transporte y compras, como:',j:['🏭 Jefe de almacén e inventarios','🚚 Coordinador de transporte y distribución','🛒 Analista de compras y abastecimiento','🧭 Planificador de la cadena de suministro']},
+...L(5,[
+Q('🔧 Un camión con carga perecedera se avería en la carretera.',['Enviar otro vehículo y avisar al cliente','Esperar a que se repare solo','Descargar la mercancía en la vía'],'Hay que actuar rápido para proteger la carga y mantener informado al cliente.',{sc:'cr|¡Avería en carretera!|🔧 🚚 ⚠️'}),
+Q('📦 El almacén está lleno y sigue llegando carga.',['Priorizar salidas, reorganizar y buscar espacio alterno','Apilar sin control','Rechazar toda la carga futura'],'Se prioriza lo que sale primero y se buscan alternativas de espacio.',{sc:'cr|¡Almacén lleno!|📦 📦 📦 ⚠️'}),
+Q('😠 Un cliente reclama un pedido incompleto.',['Verificar el pedido, enviar lo faltante y registrar el caso','Culpar al cliente','Ignorar el reclamo'],'Resolver y registrar el caso evita que se repita.',{sc:'cr|Atención al cliente|😠 📞 📦'}),
+Q('💲 Aumentan los costos de transporte.',['Comparar alternativas y consolidar cargas','Subir precios sin analizar','Parar las operaciones'],'Analizar opciones y consolidar cargas reduce costos sin frenar el negocio.',{s:1,sc:'cr|Alza en costos de transporte|⛽ 📈 💲'})],{tm:20})];
+const G=[
+{id:1,ic:'🚢',n:'¡Tú eres el gestor logístico!',q:'¿Qué decisión tomas?',d:'Supera 5 niveles: recepción, aduanas, almacén, transporte y crisis. Cada pregunta ocurre en un escenario distinto. Si te equivocas no pasa nada: aprendes y sigues. En el nivel 5 hay tiempo límite.',sk:'Toma de decisiones, control documental, gestión de almacenes, transporte y resolución de problemas.',go(){R.N=G1.filter(i=>!i.fact).length;quiz(G1,fin)}},
+];
+function hud(){return `<div class="hud card"><span>🎮 ${R.g.n}</span><span>⭐ ${R.p}</span><span>✅ ${R.ok}</span><span>❌ ${R.bad}</span><span id=tm>⏱ ${el()} s</span></div>`}
+function quiz(items,next){let k=0;(function show(){
+if(k>=items.length)return next();
+const it=items[k];if(it.fact){M.innerHTML=hud()+`<div class=card>${scene(it.sc)}<h2>💡 ¿Sabías que...?</h2><p>Un licenciado en Gestión de Operaciones y Logística ${it.h}</p>${it.j.map((j,i)=>`<div class=jb><span class="fx ar" style="animation-delay:${.8+i*1.3}s">➜</span><span class=fx style="animation-delay:${1.2+i*1.3}s">${j}</span></div>`).join('')}<div class=fx style="animation-delay:${.8+it.j.length*1.3}s"><button class="btn or" id=nx>Continuar ➜</button></div></div>`;$('#nx').onclick=()=>{k++;show()};return}
+const os=sh(it.o.map((t,j)=>({t,c:!j}))),s=it.s?15:10;let dn=0,tm=it.tm;
+M.innerHTML=hud()+`<div class=bar><div style="width:${R.k/R.N*100}%"></div></div><div class=lv>${LV.map((n,j)=>`<i class="${j<it.l?'on':''}">${j+1} ${n}</i>`).join('')}</div><div class=card>${scene(it.sc)}<p>${it.t}</p><h3>${R.g.q}</h3>${os.map((o,j)=>`<button class=opt><b>${'ABCD'[j]}</b>${o.t}</button>`).join('')}${tm?'<div class=big id=qt></div>':''}<div id=fb></div></div>`;
+const bs=[...document.querySelectorAll('.opt')];
+const ans=(c,i)=>{if(dn)return;dn=1;clearInterval(QT);R.k++;bs.forEach((b,j)=>{b.disabled=1;if(os[j].c)b.classList.add('ok')});if(i>=0&&!c)bs[i].classList.add('no');
+c?(R.ok++,R.p+=s):R.bad++;$('.hud').outerHTML=hud();$('.bar div').style.width=R.k/R.N*100+'%';
+$('#fb').innerHTML=`<div class=fb>${c?'✅ ¡Correcto! +'+s+' pts':i<0?'⏰ ¡Se acabó el tiempo!':'⚠️ Aún no, ¡pero así se aprende!'}<br>${it.e}</div><button class="btn or" id=nx>${k+1<items.length?'Continuar ➜':'Ver resultados ➜'}</button>`;$('#nx').onclick=()=>{k++;show()}};
+bs.forEach((b,j)=>b.onclick=()=>ans(os[j].c,j));
+if(tm){const u=()=>$('#qt').textContent='⏳ '+tm+' s';u();QT=setInterval(()=>{tm--;u();if(tm<=0)ans(0,-1)},1000)}
+})()}
+function stop(){clearInterval(TI);clearInterval(QT);document.onkeydown=null}
+function start(i){stop();R={g:G[i],i,p:0,ok:0,bad:0,k:0,N:1,t0:Date.now()};TI=setInterval(()=>{const e=$('#tm');if(e)e.textContent='⏱ '+el()+' s'},1000);
+M.innerHTML=`<div class=card><h2>${R.g.ic} ${R.g.n}</h2><p>${R.g.d}</p><p><small>Respuesta correcta: 10 pts · desafío especial: 15 pts · completar: +5 pts. Equivocarse no te elimina.</small></p><button class="btn or" onclick="R.t0=Date.now();R.g.go()">¡Comenzar!</button> <button class="btn gh" onclick="menu()">Volver</button></div>`}
+function fin(){stop();R.p+=5;const t=R.ok+R.bad,p=t?Math.round(R.ok/t*100):0;S.pts[R.g.id]=Math.max(S.pts[R.g.id]||0,R.p);S.done[R.g.id]=1;
+M.innerHTML=`<div class=card><h2>🏁 ${R.g.n}</h2>${R.msg?`<p><b>${R.msg}</b></p>`:''}<div class=big>⭐ ${R.p} puntos · ${p}% de aciertos</div><p>✅ ${R.ok} aciertos · ❌ ${R.bad} errores · ⏱ ${el()} s · incluye +5 por completar</p><h3>🏅 ${cat(p)}</h3><p><b>Habilidades:</b> ${R.g.sk}</p><p>${p>=75?'¡Excelente trabajo! Piensas como un profesional de la logística.':'¡Buen intento! Repite el juego y mejora tu puntuación.'}</p><button class="btn or" onclick="start(${R.i})">🔄 Repetir juego</button> <button class=btn onclick="menu()">🏠 Menú principal</button></div>${Object.keys(S.done).length==G.length?FIN:''}`}
+function menu(){stop();const n=Object.keys(S.done).length,t=Object.values(S.pts).reduce((a,b)=>a+b,0);
+M.innerHTML=`<h1>Elige tu juego</h1><div class=card><div class=hud><span>⭐ Puntos totales: ${t}</span><span>🎯 ${n}/${G.length} completados</span></div><br><div class=bar><div style="width:${n/G.length*100}%"></div></div></div>${n==G.length?FIN:''}<div class=grid>${G.map((g,i)=>`<div class="card gc" onclick="start(${i})"><i>${g.ic}</i><h3>${g.n}</h3><small>${S.done[g.id]?'✅ '+S.pts[g.id]+' pts':'Sin jugar'}</small></div>`).join('')}</div>`}
+function home(){M.innerHTML=`<div style="text-align:center"><h1>OPERACIÓN LOGÍSTICA RD</h1><h3 style="color:var(--o)">¡Conviértete en el gestor de las operaciones del futuro!</h3>${scene('mar|Puerto de contenedores · República Dominicana|🚢 🏗️ 📦 🚛','big')}
+<div class=card><p><b>¡Bienvenido!</b> Asumirás el papel de gestor de operaciones y logística. Toma decisiones en puertos, aduanas, almacenes y carreteras, y descubre qué hace un profesional de esta carrera.</p><p>${G.map(g=>g.ic+' '+g.n).join(' &nbsp;·&nbsp; ')}</p></div><button class="btn or" style="font-size:1.3rem;padding:16px 36px" onclick="menu()">COMENZAR EXPERIENCIA</button></div>`}
+home();
+</script></body></html>
